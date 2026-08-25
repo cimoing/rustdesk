@@ -40,7 +40,9 @@ if [ ! -x "$VCPKG_ROOT/vcpkg" ]; then
   git -C "$VCPKG_ROOT" checkout 120deac3062162151622ca4860575a33844ba10b
   "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 fi
-"$VCPKG_ROOT/vcpkg" --disable-metrics install libvpx libyuv opus aom
+# Run from the vcpkg root so the repo's vcpkg.json does not trigger manifest
+# mode; we want a classic-mode install of just these codec libraries.
+( cd "$VCPKG_ROOT" && ./vcpkg --disable-metrics install libvpx libyuv opus aom )
 
 # Persist VCPKG_ROOT for interactive shells.
 if ! grep -q "export VCPKG_ROOT=" "$HOME/.bashrc" 2>/dev/null; then
