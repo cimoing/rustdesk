@@ -1,0 +1,4 @@
+{
+  "name": "RustDesk",
+  "install": "bash .cursor/install.sh"
+}
